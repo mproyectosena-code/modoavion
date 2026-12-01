@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacio Seguro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button id="botonEsquina" class="boton-esquina">☰</button>
+<a href="../index.html" id="botonVolver" class="boton-volver oculto">← Volver al inicio</a>
+
+<header class="encabezado">
+  <h1>ESPACIO SEGURO</h1>
+  <p class="contador"><strong id="contador">0</strong>/160 historias</p>
+  <p class="subtitulo">Qué bonito que estés aquí. <br>
+Este es un espacio para historias que quizá nunca <br> dijiste en voz alta.
+Aquí son anónimas, pero no invisibles. <br>
+Lee, conecta y deja tu propia luz.</p>
+</header>
+
+<main>
+  <div id="muro" class="muro"></div>
+</main>
+
+<!-- MODAL ESCRIBIR -->
+<div id="modalEscribir" class="modal">
+  <div class="modal-contenido">
+    <button id="cerrarEscritura" class="cerrar">×</button>
+    <h2>Sella tu historia</h2>
+    <textarea id="textoPensamiento" maxlength="500" placeholder="Ahora es el turno de tu historia..."></textarea>
+    <div class="contador-caracteres" id="contadorCaracteres">0/500</div>
+
+    <p>Elige un color:</p>
+    <div id="selectorColores" class="selector-colores"></div>
+
+    <p>Elige un símbolo:</p>
+    <div id="selectorEmojis" class="selector-emojis"></div>
+
+    <p>Vista previa:</p>
+    <div id="fichaPrevia" class="ficha-previa"></div>
+
+    <button id="botonSellar" class="boton-sellar">Sellar historia ✨</button>
+  </div>
+</div>
+
+<!-- MODAL LECTURA -->
+<div id="modalLectura" class="modal">
+  <div class="modal-contenido lectura">
+    <button id="cerrarLectura" class="cerrar">×</button>
+    <div id="pensamientoMostrado" class="pensamiento-mostrado"></div>
+
+    <div class="reacciones">
+      <button class="boton-reaccion" data-tipo="abrazo">🫂 <span id="c-abrazo">0</span> Abrazos</button>
+      <button class="boton-reaccion" data-tipo="identifico">🪞 <span id="c-identifico">0</span> Me identifico</button>
+      <button class="boton-reaccion" data-tipo="gracias">🤍 <span id="c-gracias">0</span> Gracias por tu luz</button>
+    </div>
+    <button id="botonCerrarLectura" class="boton-cerrar-lectura">Cerrar</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
