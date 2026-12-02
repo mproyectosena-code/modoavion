@@ -23,7 +23,7 @@
 </header>
 
 <section id="inicio">
-    <video id="miVideo" autoplay muted loop playsinline>
+    <video id="miVideo" autoplay muted loop playsinline preload="auto">
   <source src="videos/copy_BFF33BEE-D3C3-46C8-A713-335E8E660EAF.mov" type="video/mp4">
 </video>
 </section>
@@ -196,7 +196,6 @@
         <img src="imagenes/grupal.jpg" alt="Conoce la productora">
         <div class="info-productora">
           <h3>Dale clic y conócenos</h3>
-          
         </div>
       </a>
     </div>
@@ -227,7 +226,20 @@
 <script src="muro.js?v=1"></script>
 <script>
   const video = document.getElementById('miVideo');
-  video.addEventListener('click', function() {
+  video.muted = true;
+  video.playsInline = true;
+
+  function intentarReproducir() {
+    video.play().catch(function(){});
+  }
+
+  intentarReproducir();
+
+  document.addEventListener('touchstart', intentarReproducir, {once: true});
+  document.addEventListener('click', intentarReproducir, {once: true});
+
+  video.addEventListener('click', function(e) {
+    e.stopPropagation();
     if (video.muted) {
       video.muted = false;
       video.play();
