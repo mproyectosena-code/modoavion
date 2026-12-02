@@ -178,11 +178,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const navEl=document.getElementById('nav'); if(navEl) navEl.classList.remove('activo');  
     });
   });
-
-  // ODS: YA NO SE AGRANDA - SE QUEDÓ BORRADO A PROPÓSITO
-  // En computador quedan quietas, mismo tamaño
-  // En celular solo se pasan con el dedo con el CSS
-
+  document.querySelectorAll('.carta-ods').forEach(carta=>{
+    carta.addEventListener('click',()=>{
+      document.querySelectorAll('.carta-ods').forEach(c=>c.classList.remove('activa'));
+      carta.classList.add('activa');
+      carta.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    });
+  });
   const slider = document.getElementById('merchaScroll')
   if(slider){
     slider.addEventListener('wheel',(e)=>{ e.preventDefault(); slider.scrollLeft+=e.deltaY; },{passive:false});
