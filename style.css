@@ -10,7 +10,7 @@
   src: url(fuentes/cooper-black-five/CooperFiveOpti-Black.otf);
 }
 body {cursor: url("imagenes/loguito.jpeg"),auto; background:#fff; color:#84B6CB; line-height:1.6; overflow-x:hidden; }
-h1{color:rgb(97,145,150);font-size:50px; font-family: cooper-black-five;}
+h1{color:rgb(97,145,150);font-size:40px; font-family: cooper-black-five;}
 h2{color:rgb(97,145,150);font-size:50px;text-align: center;font-family: cooper-black-five}
 h3{color:#000;font-size:25px; font-family: cooper-black-five; padding-bottom: 2em;}
 p{color: #000;font-size:25px; line-height: 1; text-align: center; padding-top: 1em;}
