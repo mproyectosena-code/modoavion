@@ -15,7 +15,6 @@ function iniciarContador() {
   }, 1000);
 }
 
-
 document.addEventListener('DOMContentLoaded', function(){
   const s = document.getElementById('seccion-transmedia');
   if(!s) return;
@@ -23,9 +22,6 @@ document.addEventListener('DOMContentLoaded', function(){
     t.addEventListener('click', function(){ t.classList.toggle('volteada'); });
   });
 });
-
-
-
 
 // --- MURO CON TUS SIGNIFICADOS FINALES ---
 const STORAGE_KEY="muro_esperanza_v4";
@@ -117,7 +113,7 @@ function crearMuro(){
 function abrirEscritura(id){
   idSel=id;
   const txt=document.getElementById("textoPensamiento"); if(txt) txt.value="";
-  const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent="0/120";
+  const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent="0/120 palabras";
   crearSelectoresMuro(); actualizarPreviaMuro();
   document.getElementById("modalEscribir")?.classList.add("activo");
 }
@@ -164,8 +160,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById("botonCerrarLectura")?.addEventListener("click", cerrarModalLectura);
   const t=document.getElementById("textoPensamiento");
   if(t) t.addEventListener("input",()=>{
-    if(t.value.length>120) t.value=t.value.slice(0,120);
-    const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent=`${t.value.length}/120`;
+    let palabras = t.value.trim().split(/\s+/).filter(p => p.length > 0);
+    if(palabras.length > 120){
+      t.value = palabras.slice(0,120).join(" ") + " ";
+      palabras = palabras.slice(0,120);
+    }
+    const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent=`${palabras.length}/120 palabras`;
   });
   window.addEventListener("click",(e)=>{
     if(e.target.id==="modalEscribir") cerrarModalEscritura();
