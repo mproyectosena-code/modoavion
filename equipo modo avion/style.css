@@ -40,7 +40,6 @@ body { font-family:'Poppins', sans-serif; background:#0E0E0E; color:white; overf
   transform: translateX(-20px);
 }
 
-
 .hero {
   position: relative;
   height: 100vh;
@@ -109,20 +108,27 @@ body { font-family:'Poppins', sans-serif; background:#0E0E0E; color:white; overf
  .hero-grupal img{ object-position: center top; }
 }
 
+/* CELULAR: LA MISMA FOTO, SOLO SE APEQUEÑA Y SE VE COMPLETA */
 @media (max-width: 768px){
  .hero-grupal{
-    height: 100vh;
-    height: 100dvh;
+    height: auto;
+    background:#000;
   }
  .hero-grupal img{
-    object-fit: cover;
-    object-position: 50% 0%;
+    height: auto;
+    width: 100%;
+    object-fit: contain;
+    object-position: top center;
   }
 }
 
 @media (max-width: 480px){
- .hero-grupal{ height: 85vh; height: 85dvh; }
- .hero-grupal img{ object-position: 50% 5%; }
+ .hero-grupal{ height: auto; }
+ .hero-grupal img{
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+  }
 }
 
 .team-card {
@@ -140,7 +146,6 @@ body { font-family:'Poppins', sans-serif; background:#0E0E0E; color:white; overf
 .text h3 { color:#ffff; font-size:50px; font-weight:700; margin-bottom:20px; text-transform:uppercase; }
 .text p { color:#ffff; font-size:18px; line-height:1.6;  color:#F4A6A6}
 
-/* TU NUEVO SEGUNDO PÁRRAFO */
 .bio-personal {
   margin-top: 16px;
   font-size: 18px!important;
