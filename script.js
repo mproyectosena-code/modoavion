@@ -1,17 +1,11 @@
+const API_URL = "https://script.google.com/macros/s/AKfycbwTdIBnhfdFF77fJxrFTVEW71W-4M3SdMWNmrP98cAkiT9d6JhRREkvAk2VImxARGWChg/exec";
+
 function initRetos() {
   const fraseBox = document.getElementById("frase-box");
   if(!fraseBox) return;
-  if (ultimoDia === hoy) 
-    {
-    if(boton){
-      boton.onclick = () => {        iniciarContador(); if (completados.length >= 31) mostrarCertificado();
-      };
-    }
-  }
 }
 function iniciarContador() {
-  window.timerInterval = setInterval(() => {
-  }, 1000);
+  window.timerInterval = setInterval(() => {}, 1000);
 }
 
 document.addEventListener('DOMContentLoaded', function(){
@@ -22,12 +16,9 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 
-// --- MURO CON TUS SIGNIFICADOS FINALES ---
-const STORAGE_KEY="muro_esperanza_v4";
+// --- MURO CONECTADO A LA NUBE ---
 const TOTAL=60;
 const COLORES=['#F5B7B3','#F6DCD5','#84B6CB','#B3D9EB'];
-
-// AQUÍ ESTÁ TU LISTA FINAL OFICIAL
 const EMOJIS_DATA=[
   {e:'🌱', significado:'Crecimiento'},
   {e:'☀️', significado:'Esperanza'},
@@ -43,7 +34,20 @@ const EMOJIS_DATA=[
 let colorSel=COLORES[0]; 
 let emojiSel=EMOJIS_DATA[0].e; 
 let idSel=null;
-let datosMuro=JSON.parse(localStorage.getItem(STORAGE_KEY))||{historias:{},reacciones:{}};
+let datosMuro={historias:{},reacciones:{}};
+
+async function cargarMuroDesdeNube(){
+  try {
+    let res = await fetch(API_URL);
+    let lista = await res.json();
+    datosMuro = {historias:{}, reacciones:{}};
+    lista.forEach(item => {
+      datosMuro.historias[item.id] = {texto: item.texto, color: item.color, emoji: item.emoji};
+      datosMuro.reacciones[item.id] = {abrazo: Number(item.abrazo)||0, identifico: Number(item.identifico)||0, gracias: Number(item.gracias)||0};
+    });
+  } catch(e){ console.log("Sin conexión, muro vacío"); }
+  crearMuro();
+}
 
 function crearSelectoresMuro(){
   const sC=document.getElementById("selectorColores"); 
@@ -62,8 +66,6 @@ function crearSelectoresMuro(){
     };
     sC.appendChild(d);
   });
-  
-  // AHORA CON SIGNIFICADO AL HACER CLIC
   EMOJIS_DATA.forEach(item=>{
     const d=document.createElement('div'); 
     d.className='emoji-opcion'; 
@@ -116,13 +118,24 @@ function abrirEscritura(id){
   crearSelectoresMuro(); actualizarPreviaMuro();
   document.getElementById("modalEscribir")?.classList.add("activo");
 }
-function sellarHistoria(){
+
+async function sellarHistoria(){
   const txt=document.getElementById("textoPensamiento"); if(!txt) return;
   const v=txt.value.trim(); if(v.length<5) return alert("Escribe al menos 5 caracteres");
-  datosMuro.historias[idSel]={texto:v,color:colorSel,emoji:emojiSel};
-  datosMuro.reacciones[idSel]={abrazo:0,identifico:0,gracias:0};
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(datosMuro)); crearMuro(); cerrarModalEscritura();
+  const btn=document.getElementById("botonSellar"); if(btn) btn.textContent="Sellando...";
+  try {
+    await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ accion:"guardar", id:idSel, texto:v, color:colorSel, emoji:emojiSel })
+    });
+    datosMuro.historias[idSel]={texto:v,color:colorSel,emoji:emojiSel};
+    datosMuro.reacciones[idSel]={abrazo:0,identifico:0,gracias:0};
+  } catch(e){ alert("Error de conexión, intenta de nuevo"); }
+  if(btn) btn.textContent="Sellar historia";
+  crearMuro(); cerrarModalEscritura();
 }
+
 function leerHistoria(id){
   idSel=id; 
   const h=datosMuro.historias[id]; 
@@ -134,22 +147,27 @@ function leerHistoria(id){
   const cg=document.getElementById("c-gracias"); if(cg) cg.textContent=r.gracias;
   document.getElementById("modalLectura")?.classList.add("activo");
 }
-function darReaccion(tipo){
+
+async function darReaccion(tipo){
   if(!idSel) return;
   if(!datosMuro.reacciones[idSel]) datosMuro.reacciones[idSel]={abrazo:0,identifico:0,gracias:0};
   datosMuro.reacciones[idSel][tipo]++;
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(datosMuro));
   const map={abrazo:"c-abrazo",identifico:"c-identifico",gracias:"c-gracias"};
   const el=document.getElementById(map[tipo]); if(el) el.textContent=datosMuro.reacciones[idSel][tipo];
+  await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ accion:"reaccion", id:idSel, tipo:tipo })
+  });
 }
+
 function cerrarModalEscritura(){document.getElementById("modalEscribir")?.classList.remove("activo");}
 function cerrarModalLectura(){document.getElementById("modalLectura")?.classList.remove("activo");}
 
 document.addEventListener('DOMContentLoaded', () => {
   initRetos();
-  const btnCert=document.getElementById('btn-generar-cert'); if(btnCert) btnCert.onclick=generarCertificado;
-  let comp=JSON.parse(localStorage.getItem('retosCompletados'))||[]; if(comp.length>=31) mostrarCertificado();
   crearSelectoresMuro(); crearMuro(); actualizarPreviaMuro();
+  cargarMuroDesdeNube();
   document.getElementById("botonSellar")?.addEventListener("click", sellarHistoria);
   document.querySelectorAll(".boton-reaccion").forEach(b=>{
     b.addEventListener("click",()=>darReaccion(b.dataset.tipo));
@@ -197,6 +215,3 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle=document.getElementById('menu-toggle'); const nav=document.getElementById('nav');
   if(menuToggle&&nav){ menuToggle.addEventListener('click',()=>{nav.classList.toggle('activo');}); }
 });
-
-function borrarMuro(){ if(confirm("¿Borrar las 60 historias?")){ localStorage.removeItem(STORAGE_KEY); location.reload(); } }
-window.borrarMuro=borrarMuro;
