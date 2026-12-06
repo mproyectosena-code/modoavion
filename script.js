@@ -196,13 +196,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const navEl=document.getElementById('nav'); if(navEl) navEl.classList.remove('activo');  
     });
   });
-  document.querySelectorAll('.carta-ods').forEach(carta=>{
-    carta.addEventListener('click',()=>{
-      document.querySelectorAll('.carta-ods').forEach(c=>c.classList.remove('activa'));
-      carta.classList.add('activa');
-      carta.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+
+  // ===== CARRUSEL ODS - ARREGLADO: SOLO SE PASA CON EL DEDO, SIN AGRANDARSE =====
+  // Antes aquí había un código que le ponía "activa" a la carta y la hacía grande. Ya lo quité.
+  // Ahora las 4 quedan del mismo tamaño y solo se arrastran.
+  const carruselODS = document.querySelector('.carrusel-ods');
+  if(carruselODS){
+    // Quitar cualquier "activa" que haya quedado
+    document.querySelectorAll('.carta-ods').forEach(c=>c.classList.remove('activa'));
+    // Para que en PC también se pueda arrastrar con el mouse
+    let presionado = false, inicioX = 0, scrollInicio = 0;
+    carruselODS.addEventListener('mousedown', (e)=>{
+      presionado = true;
+      inicioX = e.pageX;
+      scrollInicio = carruselODS.scrollLeft;
     });
-  });
+    window.addEventListener('mousemove', (e)=>{
+      if(!presionado) return;
+      carruselODS.scrollLeft = scrollInicio - (e.pageX - inicioX);
+    });
+    window.addEventListener('mouseup', ()=> presionado = false);
+  }
+
   const slider = document.getElementById('merchaScroll')
   if(slider){
     slider.addEventListener('wheel',(e)=>{ e.preventDefault(); slider.scrollLeft+=e.deltaY; },{passive:false});
