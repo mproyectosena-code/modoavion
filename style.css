@@ -1,4 +1,3 @@
-
 * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
 * { font-family: apple_garamond , serif; }
 @font-face {
@@ -44,7 +43,7 @@ nav a{font-size:15px;font-family: cooper-black-five;}
 .ods-intro h2{font-size:clamp(26px, 6vw, 38px);}
 .ods-intro p{font-size:20px;}
 
-/* ===== CARRUSEL ODS - ARREGLADO: TODAS IGUALES, SOLO SE PASA CON EL DEDO ===== */
+/* ===== CARRUSEL ODS - TODAS IGUALES, SOLO SE PASA CON EL DEDO ===== */
 .carrusel-ods{
   width:100%;
   overflow-x:auto;
@@ -267,19 +266,26 @@ background: #FFFFFF; padding: 60px 0; display: flex; flex-direction: row; flex-w
   #inicio{padding-top:60px;}
   #inicio video{ height:auto; max-height:80vh; object-fit:contain; }
 
-  /* ===== ODS EN CELULAR - UNA COMPLETA Y UN PEDACITO DE LA OTRA ===== */
-  .carrusel-ods{ padding:0 16px; }
-  .carrusel-track{ padding:20px 0; }
+  /* ===== ODS EN CELULAR - CHIQUITAS COMO TRANSMEDIA ===== */
+  .carrusel-ods{ padding:0 16px !important; }
+  .carrusel-track{ padding:10px 0 !important; gap:12px !important; }
   .carta-ods{
-    width:78% !important;
-    min-width:78% !important;
-    max-width:78% !important;
+    width:235px !important;
+    min-width:235px !important;
+    max-width:235px !important;
+    min-height:290px !important;
+    height:290px !important;
+    padding:12px 10px !important;
   }
   .carta-ods.activa{
-    width:78% !important;
-    min-width:78% !important;
-    max-width:78% !important;
+    width:235px !important;
+    min-width:235px !important;
+    max-width:235px !important;
+    height:290px !important;
   }
+  .carta-ods img{ height:100px !important; object-fit:cover; }
+  .carta-ods h3{ font-size:14px !important; padding-bottom:5px !important; }
+  .carta-ods p{ font-size:14px !important; line-height:1.3 !important; padding-top:5px !important; }
 
   /* ===== REDES UNO DEBAJO DEL OTRO EN CELULAR ===== */
   .contacto-grid{
