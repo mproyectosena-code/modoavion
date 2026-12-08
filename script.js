@@ -1,19 +1,4 @@
-// ===== ANIMACION DE ENTRADA - MODO AVION =====
-document.addEventListener('DOMContentLoaded', function() {
-  const intro = document.getElementById('intro-video');
-  const videoIntro = document.getElementById('videoIntro');
-  if (intro && videoIntro) {
-    function entrarPagina() {
-      intro.classList.add('oculto');
-      setTimeout(function(){ intro.style.display = 'none'; }, 600);
-    }
-    // Cuando termina la animación M-O-D-O-A-V-I-O-N, entra solo
-    videoIntro.addEventListener('ended', entrarPagina);
-    // Por si acaso, a los 4 segundos entra solo
-    setTimeout(entrarPagina, 4000);
-    videoIntro.play().catch(function(){});
-  }
-});
+
 
 const API_URL = "https://script.google.com/macros/s/AKfycbwTdIBnhfdFF77fJxrFTVEW71W-4M3SdMWNmrP98cAkiT9d6JhRREkvAk2VImxARGWChg/exec";
 
