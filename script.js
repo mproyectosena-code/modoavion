@@ -1,3 +1,22 @@
+// ===== ANIMACION DE ENTRADA - MODO AVION =====
+document.addEventListener('DOMContentLoaded', function() {
+  const intro = document.getElementById('intro-video');
+  const videoIntro = document.getElementById('videoIntro');
+  if (intro && videoIntro) {
+    function quitarIntro() {
+      intro.classList.add('oculto');
+      setTimeout(function(){ intro.style.display = 'none'; }, 600);
+    }
+    // Cuando termine el video, lo quita
+    videoIntro.addEventListener('ended', quitarIntro);
+    // Si le dan clic, lo quita también
+    intro.addEventListener('click', quitarIntro);
+    // Por si no carga, lo quita a los 4 segundos
+    setTimeout(quitarIntro, 4000);
+    videoIntro.play().catch(function(){});
+  }
+});
+
 const API_URL = "https://script.google.com/macros/s/AKfycbwTdIBnhfdFF77fJxrFTVEW71W-4M3SdMWNmrP98cAkiT9d6JhRREkvAk2VImxARGWChg/exec";
 
 function initRetos() {
@@ -197,14 +216,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ===== CARRUSEL ODS - ARREGLADO: SOLO SE PASA CON EL DEDO, SIN AGRANDARSE =====
-  // Antes aquí había un código que le ponía "activa" a la carta y la hacía grande. Ya lo quité.
-  // Ahora las 4 quedan del mismo tamaño y solo se arrastran.
   const carruselODS = document.querySelector('.carrusel-ods');
   if(carruselODS){
-    // Quitar cualquier "activa" que haya quedado
     document.querySelectorAll('.carta-ods').forEach(c=>c.classList.remove('activa'));
-    // Para que en PC también se pueda arrastrar con el mouse
     let presionado = false, inicioX = 0, scrollInicio = 0;
     carruselODS.addEventListener('mousedown', (e)=>{
       presionado = true;
