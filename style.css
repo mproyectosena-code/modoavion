@@ -559,3 +559,19 @@ background: #FFFFFF; padding: 60px 0; display: flex; flex-direction: row; flex-w
     margin:8px auto !important;
   }
 }
+/* ===== BOTONES CON AIRE - PARA TODAS LAS TARJETAS ===== */
+#seccion-transmedia .reverso{
+  padding-left:26px !important;
+  padding-right:26px !important;
+}
+#seccion-transmedia .reverso .cuadricula,
+#seccion-transmedia .reverso .lista{
+  gap:10px !important;
+  padding:0 !important;
+  width:100% !important;
+}
+#seccion-transmedia .reverso .cuadricula span,
+#seccion-transmedia .reverso .lista span{
+  padding:9px 6px !important;
+  text-align:center !important;
+}
