@@ -114,7 +114,7 @@ function crearMuro(){
 function abrirEscritura(id){
   idSel=id;
   const txt=document.getElementById("textoPensamiento"); if(txt) txt.value="";
-  const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent="0/120 palabras";
+  const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent="0 palabras";
   crearSelectoresMuro(); actualizarPreviaMuro();
   document.getElementById("modalEscribir")?.classList.add("activo");
 }
@@ -178,11 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const t=document.getElementById("textoPensamiento");
   if(t) t.addEventListener("input",()=>{
     let palabras = t.value.trim().split(/\s+/).filter(p => p.length > 0);
-    if(palabras.length > 120){
-      t.value = palabras.slice(0,120).join(" ") + " ";
-      palabras = palabras.slice(0,120);
-    }
-    const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent=`${palabras.length}/120 palabras`;
+    const cc=document.getElementById("contadorCaracteres"); if(cc) cc.textContent=`${palabras.length} palabras`;
   });
   window.addEventListener("click",(e)=>{
     if(e.target.id==="modalEscribir") cerrarModalEscritura();
