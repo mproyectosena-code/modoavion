@@ -1,5 +1,3 @@
-
-
 const API_URL = "https://script.google.com/macros/s/AKfycbwTdIBnhfdFF77fJxrFTVEW71W-4M3SdMWNmrP98cAkiT9d6JhRREkvAk2VImxARGWChg/exec";
 
 function initRetos() {
@@ -213,6 +211,27 @@ document.addEventListener('DOMContentLoaded', () => {
       carruselODS.scrollLeft = scrollInicio - (e.pageX - inicioX);
     });
     window.addEventListener('mouseup', ()=> presionado = false);
+  }
+
+  // Flechas ODS - una sola centrada
+  const carruselODS2 = document.getElementById('carruselODS');
+  const btnIzq = document.getElementById('flechaIzqODS');
+  const btnDer = document.getElementById('flechaDerODS');
+  if(carruselODS2 && btnIzq && btnDer){
+    btnDer.addEventListener('click', ()=>{
+      if(carruselODS2.scrollLeft + carruselODS2.clientWidth >= carruselODS2.scrollWidth - 5){
+        carruselODS2.scrollTo({left:0, behavior:'smooth'});
+      } else {
+        carruselODS2.scrollBy({left:carruselODS2.clientWidth, behavior:'smooth'});
+      }
+    });
+    btnIzq.addEventListener('click', ()=>{
+      if(carruselODS2.scrollLeft <= 5){
+        carruselODS2.scrollTo({left:carruselODS2.scrollWidth, behavior:'smooth'});
+      } else {
+        carruselODS2.scrollBy({left:-carruselODS2.clientWidth, behavior:'smooth'});
+      }
+    });
   }
 
   const slider = document.getElementById('merchaScroll')
