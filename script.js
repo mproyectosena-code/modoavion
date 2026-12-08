@@ -1,3 +1,4 @@
+
 // ===== ANIMACION DE ENTRADA - MODO AVION =====
 document.addEventListener('DOMContentLoaded', function() {
   const intro = document.getElementById('intro-video');
