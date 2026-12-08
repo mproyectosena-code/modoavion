@@ -1,23 +1,16 @@
-
 // ===== ANIMACION DE ENTRADA - MODO AVION =====
 document.addEventListener('DOMContentLoaded', function() {
   const intro = document.getElementById('intro-video');
   const videoIntro = document.getElementById('videoIntro');
-  const btn = document.getElementById('btnDespegar');
-  if (intro && videoIntro && btn) {
-    function mostrarBoton() {
-      btn.classList.add('mostrar');
-    }
+  if (intro && videoIntro) {
     function entrarPagina() {
       intro.classList.add('oculto');
       setTimeout(function(){ intro.style.display = 'none'; }, 600);
     }
-    // Cuando termina la animación M-O-D-O-A-V-I-O-N, aparece DESPEGAR
-    videoIntro.addEventListener('ended', mostrarBoton);
-    // Por si acaso, a los 4 segundos igual aparece el botón
-    setTimeout(mostrarBoton, 4000);
-    // SOLO cuando le dan clic al botón, entra
-    btn.addEventListener('click', entrarPagina);
+    // Cuando termina la animación M-O-D-O-A-V-I-O-N, entra solo
+    videoIntro.addEventListener('ended', entrarPagina);
+    // Por si acaso, a los 4 segundos entra solo
+    setTimeout(entrarPagina, 4000);
     videoIntro.play().catch(function(){});
   }
 });
