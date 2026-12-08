@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MODO AVION</title>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <link href="https://cdnfonts.com" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
-<div id="intro-logo">
-  <img src="imagenes/loguito.jpeg" alt="MODO AVIÓN">
+<div id="intro-video">
+  <video id="videoIntro" autoplay muted playsinline>
+    <source src="-1logo.mp4" type="video/mp4">
+  </video>
 </div>
 <header>
     <div class="logo"><img src="imagenes/loguito.jpeg" alt="logo"></div>
@@ -157,6 +159,18 @@
     e.stopPropagation();
     if (video.muted) { video.muted = false; video.play(); } else { video.muted = true; }
   });
+</script>
+<script>
+  const intro = document.getElementById('intro-video');
+  const videoIntro = document.getElementById('videoIntro');
+  videoIntro.addEventListener('ended', function() {
+    intro.classList.add('oculto');
+    setTimeout(function(){ intro.style.display = 'none'; }, 600);
+  });
+  setTimeout(function(){
+    intro.classList.add('oculto');
+    setTimeout(function(){ intro.style.display = 'none'; }, 600);
+  }, 4000);
 </script>
 </body>
 </html>
