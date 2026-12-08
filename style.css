@@ -392,3 +392,89 @@ background: #FFFFFF; padding: 60px 0; display: flex; flex-direction: row; flex-w
   }
 }
 
+/* ===== ODS - UNA SOLA CENTRADA CON FLECHAS ===== */
+.ods-carrusel-contenedor{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  max-width:600px;
+  margin:0 auto;
+  padding:0 10px;
+}
+.ods-carrusel-contenedor .carrusel-ods{
+  flex:1;
+  overflow:hidden !important;
+  scroll-snap-type:x mandatory !important;
+}
+.ods-carrusel-contenedor .carrusel-track{
+  gap:0 !important;
+  padding:0 !important;
+  width:100% !important;
+  margin:0 !important;
+}
+.ods-carrusel-contenedor .carta-ods{
+  width:100% !important;
+  min-width:100% !important;
+  max-width:100% !important;
+  min-height:360px !important;
+  scroll-snap-align:center !important;
+  margin:0 auto !important;
+}
+.flecha-ods{
+  width:42px;
+  height:42px;
+  min-width:42px;
+  border-radius:50%;
+  border:none;
+  background:rgb(97,145,150);
+  color:#fff;
+  font-size:30px;
+  line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+  z-index:2;
+}
+.flecha-ods:active{ transform:scale(0.95); }
+
+/* ===== ODS - IMAGEN CENTRADA Y SIN CORTAR ===== */
+.carta-ods{
+  text-align:center !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.carta-ods > div,
+.carta-ods .carta1-contenido,
+.carta-ods .carta2-contenido,
+.carta-ods .carta3-contenido,
+.carta-ods .carta4-contenido{
+  width:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+.carta-ods img{
+  width:auto !important;
+  max-width:90% !important;
+  height:auto !important;
+  max-height:180px !important;
+  object-fit:contain !important;
+  margin:10px auto !important;
+  display:block !important;
+  border-radius:10px;
+}
+.carta-ods .respuesta-carta{
+  width:100% !important;
+  text-align:center !important;
+}
+.carta-ods .respuesta-carta p{
+  text-align:center !important;
+}
